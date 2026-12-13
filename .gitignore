@@ -28,3 +28,9 @@ coverage/
 *.tsbuildinfo
 *.log
 .DS_Store
+
+# Private deployment and infrastructure files
+/deploy-private/
+/infrastructure-private/
+/hosting-private/
+*.deployment.local.json
