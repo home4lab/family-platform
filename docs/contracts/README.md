@@ -1,0 +1,2 @@
+# Shared contracts v1
+Normative baseline: [authentication](authentication.md), [workspace](workspace.md), [API conventions](api.md), [design system](design-system.md). Core implements auth/workspace/API types in coordination with Lead Architect; design owner implements UI. Additive changes within v1; breaking changes require ADR, new major and migration window. Consumer contract tests required. Examples are illustrative, not live endpoints.
