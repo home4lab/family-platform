@@ -1,0 +1,30 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+credentials.json
+credentials.local.json
+secrets/
+# Private local artifacts
+.internal/
+backups/
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+# Build and dependencies
+node_modules/
+.next/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
+*.log
+.DS_Store
