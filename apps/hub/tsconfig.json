@@ -20,7 +20,9 @@
         "name": "next"
       }
     ],
-    "skipLibCheck": false
+    "skipLibCheck": false,
+    "allowJs": true,
+    "incremental": true
   },
   "include": [
     "next-env.d.ts",
@@ -28,7 +30,9 @@
     "consumer.ts",
     "tests/**/*.ts",
     ".next/types/**/*.ts",
-    "tests/**/*.tsx"
+    "tests/**/*.tsx",
+    "types/**/*.d.ts",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
