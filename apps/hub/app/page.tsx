@@ -1,5 +1,3 @@
-'use client';
-import {useState} from 'react';
-// No consumer, session substitute, privileged route, or mock imported here.
-const copy={en:{title:'Family Hub',nav:['Home','Services','Family','Settings'],notice:'Shared identity integration is not available yet.',services:['Finance','Activity','Education'],loading:'Unavailable until verified session integration'},id:{title:'Family Hub',nav:['Beranda','Layanan','Keluarga','Pengaturan'],notice:'Integrasi identitas bersama belum tersedia.',services:['Finance','Activity','Education'],loading:'Belum tersedia hingga integrasi sesi terverifikasi'}};
-export default function Page(){const [locale,setLocale]=useState<'en'|'id'>('en');const [tab,setTab]=useState(0);const t=copy[locale];return <main lang={locale} style={{maxWidth:'72rem',margin:'auto',padding:'var(--family-space-16, 16px)'}}><header><h1>{t.title}</h1><button type="button" onClick={()=>setLocale(locale==='en'?'id':'en')} aria-label={locale==='en'?'Switch to Indonesian':'Ganti ke bahasa Inggris'}>{locale.toUpperCase()}</button></header><nav aria-label={locale==='en'?'Main navigation':'Navigasi utama'}>{t.nav.map((name,i)=><button key={i} type="button" aria-current={tab===i?'page':undefined} onClick={()=>setTab(i)} style={{minHeight:44,margin:4}}>{name}</button>)}</nav><section aria-live="polite"><h2>{t.nav[tab]}</h2><p>{t.notice}</p>{tab===0||tab===1?<ul>{t.services.map(s=><li key={s}>{s} — {t.loading}</li>)}</ul>:null}</section></main>}
+import {Shell} from './shell';
+// No test harness, mock adapter, or authorization fallback in runtime entry.
+export default function Page(){return <Shell/>}
