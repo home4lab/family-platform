@@ -1,0 +1,54 @@
+name: Core quality
+on:
+  pull_request:
+    branches: [main, feat/core-01-authentication]
+permissions:
+  contents: read
+jobs:
+  core-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: apps/core-api
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Select pinned npm
+        run: npm install --global npm@10.9.2 --ignore-scripts --no-audit --no-fund
+      - name: Verify toolchain contract
+        run: |
+          node --version
+          npm --version
+          node -e 'if (process.versions.node.split(".")[0] !== "24") process.exit(1)'
+          test -f package.json
+          test -f package-lock.json
+          test -f tsconfig.json
+          node -e 'const p=require("./package.json"); if (!/^npm@[0-9]+\.[0-9]+\.[0-9]+$/.test(p.packageManager || "")) process.exit(1)'
+          test "npm@$(npm --version)" = "$(node -p 'require("./package.json").packageManager')"
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate lockfile
+        run: |
+          node -e 'const p=require("./package.json"), l=require("./package-lock.json"); if(l.lockfileVersion!==3 || l.packages["node_modules/typescript"].version!==p.devDependencies.typescript) process.exit(1)'
+          git diff --exit-code -- package.json package-lock.json
+      - name: Strict type checking
+        run: |
+          ./node_modules/.bin/tsc --noEmit --strict
+          npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Authentication component tests
+        run: |
+          for file in auth identity-store sdk-bridge supabase; do
+            test -f "$file.test.mjs"
+          done
+          node --test *.test.mjs
+      - name: Verify manifests unchanged
+        run: git diff --exit-code -- package.json package-lock.json
