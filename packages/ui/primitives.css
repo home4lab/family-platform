@@ -1,0 +1,26 @@
+/* Opt-in classes; no global reset. Theme and service attributes belong on the same application root. */
+.family-button, .family-field {
+  box-sizing: border-box;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: var(--family-space-8) var(--family-space-16);
+  border: 1px solid var(--family-color-border);
+  border-radius: var(--family-radius-medium);
+  font: var(--family-font-label);
+}
+.family-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--family-space-8);
+  background: var(--family-color-accent);
+  color: var(--family-color-accent-foreground);
+  border-color: var(--family-color-accent);
+  cursor: pointer;
+}
+.family-button:disabled { opacity: .6; cursor: not-allowed; }
+.family-field { background: var(--family-color-surface); color: var(--family-color-text); font: var(--family-font-body); }
+.family-field::placeholder { color: var(--family-color-text-muted); opacity: 1; }
+.family-card { padding: var(--family-space-16); border: 1px solid var(--family-color-border); border-radius: var(--family-radius-large); background: var(--family-color-surface-raised); color: var(--family-color-text); font: var(--family-font-body); overflow-wrap: anywhere; }
+.family-button:focus-visible, .family-field:focus-visible { outline: 2px solid var(--family-color-focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .family-button, .family-field, .family-card { animation: none; transition: none; } }
