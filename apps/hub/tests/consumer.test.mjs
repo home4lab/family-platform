@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {HubController,ApiError} from '../consumer.ts';
+import {mockConsumer,ids} from './mock-consumer.ts';
+const now=()=>Date.parse('2026-01-01T00:00:00Z');
+test('multiple members and workspace switch clears data synchronously',async()=>{const c=new HubController(mockConsumer(now),()=>{},now);try{await c.start();await c.select(ids.a);assert.equal(c.state.members.length,2);const p=c.select(ids.b);assert.equal(c.state.members.length,0);await p;assert.equal(c.state.selected,ids.b);assert.equal(c.state.members.length,1)}finally{c.reset()}});
+test('expired and revoked sessions fail closed',async()=>{for(const mode of ['expired','revoked']){const c=new HubController(mockConsumer(now,mode),()=>{},now);await c.start();assert.equal(c.state.phase,'expired');assert.equal(c.state.principal,null)}});
+test('unknown workspace denied and prior data cleared',async()=>{const c=new HubController(mockConsumer(now),()=>{},now);try{await c.start();await c.select(ids.a);await c.select('unknown');assert.equal(c.state.phase,'error');assert.deepEqual(c.state.members,[])}finally{c.reset()}});
+test('out of order response never restores stale workspace',async()=>{const m=mockConsumer(now);let resolve;const port={...m,members:id=>id===ids.a?new Promise(r=>{resolve=r}):m.members(id)};const c=new HubController(port,()=>{},now);try{await c.start();const old=c.select(ids.a);await c.select(ids.b);resolve(await m.members(ids.a));await old;assert.equal(c.state.selected,ids.b)}finally{c.reset()}});
+test('401 during selection removes identity and data',async()=>{const m=mockConsumer(now);const c=new HubController({...m,members:async()=>{throw new ApiError(401,'unauthenticated')}},()=>{},now);await c.start();await c.select(ids.a);assert.equal(c.state.phase,'expired');assert.deepEqual(c.state.families,[])});
+test('mock cannot initialize in production',()=>{const prev=process.env.NODE_ENV;try{process.env.NODE_ENV='production';assert.throws(()=>mockConsumer(now),/disabled/)}finally{if(prev===undefined)delete process.env.NODE_ENV;else process.env.NODE_ENV=prev}});
