@@ -1,12 +1,25 @@
-# Identity handler foundation
+# Core identity components
 
-This is a provider-neutral server-side handler for the authenticated GET /api/v1/me contract, not a running HTTP application. It accepts only a bearer credential for the server-side interface and delegates validation to SessionVerifier and stable issuer/subject resolution to IdentityStore. It never trusts query user IDs, denies missing or expired sessions, returns generic errors, and marks responses no-store.
+This package implements a provider-neutral identity handler, PostgreSQL identity lookup, Supabase verification interfaces, SDK bridge and a request router for the v1 GET /api/v1/me contract. It is not a deployed HTTP service. Verification depends on a trusted server-only provider adapter, including authoritative session validity; no permissive fallback is provided. Test fakes are not production adapters.
 
-The verifier is a trusted server-only dependency and MUST implement the full authentication contract, including live session revocation, before use. No default verifier, permissive fallback, browser login, cookie/CSRF/PKCE flow, provider SDK adapter, database mapping, route wiring, or production deployment is included. Test fakes are not production adapters. The identity response must remain within trusted server boundaries until browser session handling is reviewed.
+## Component quality gates
 
-Local component checks using TypeScript 5.8.3 and Node (target baseline Node 24):
+Requirements: Node.js 24.x, npm 10.9.2, TypeScript 5.8.3 (locked dev dependency). Use the exact npm version specified in package.json.
+
+From this directory:
+
 ```sh
-tsc --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir dist auth.ts
-node --test auth.test.mjs
+node --version
+npm --version
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npm test
 ```
-Run from this directory. A pinned npm toolchain, lint, Node 24 CI, provider integration and database tests are required before runtime merge. No migration or shared contract change. Rollback is removal of the unused component.
+
+The lint script uses TypeScript compiler diagnostics for unused symbols, missing returns and switch fallthrough, plus Node syntax checks for the current JavaScript test files. It is a lightweight component lint gate, not an ESLint policy. The test script builds before running all *.test.mjs files. Commit both the manifest and the lockfile; do not commit node_modules or dist.
+
+All tests use synthetic dependencies. They cover credential rejection, verified claim checks, session rejection, identity resolution and generic error handling. They do not prove live SDK verification, database migration or RLS behavior, actual provider revocation, browser cookies, CSRF, PKCE or SSO. Those require separate integration acceptance before production use.
+
+No deployment or production migration is performed by these commands. The toolchain change can be rolled back by reverting the configuration commits; the API contract and database schema are unchanged.
