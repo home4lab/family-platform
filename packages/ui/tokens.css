@@ -1,0 +1,87 @@
+:root, [data-family-theme="light"], [data-family-theme="system"] {
+  color-scheme: light;
+  --family-color-surface: #ffffff;
+  --family-color-surface-raised: #f4f4f5;
+  --family-color-text: #18181b;
+  --family-color-text-muted: #52525b;
+  --family-color-border: #71717a;
+  --family-color-danger: #b91c1c;
+  --family-color-success: #047857;
+  --family-color-focus: #1d4ed8;
+  --family-color-accent-foreground: #ffffff;
+  --family-color-accent: #3f3f46;
+}
+:root, [data-family-service] {
+  --family-hub-light: #3f3f46;
+  --family-hub-dark: #d4d4d8;
+  --family-finance-light: #047857;
+  --family-finance-dark: #6ee7b7;
+  --family-activity-light: #1d4ed8;
+  --family-activity-dark: #93c5fd;
+  --family-education-light: #6d28d9;
+  --family-education-dark: #c4b5fd;
+  --family-service-light: var(--family-hub-light);
+  --family-service-dark: var(--family-hub-dark);
+}
+[data-family-service="hub"] {
+  --family-service-light: var(--family-hub-light);
+  --family-service-dark: var(--family-hub-dark);
+}
+[data-family-service="finance"] {
+  --family-service-light: var(--family-finance-light);
+  --family-service-dark: var(--family-finance-dark);
+}
+[data-family-service="activity"] {
+  --family-service-light: var(--family-activity-light);
+  --family-service-dark: var(--family-activity-dark);
+}
+[data-family-service="education"] {
+  --family-service-light: var(--family-education-light);
+  --family-service-dark: var(--family-education-dark);
+}
+:root, [data-family-theme="light"], [data-family-theme="system"] {
+  --family-color-accent: var(--family-service-light);
+}
+[data-family-theme="dark"] {
+  color-scheme: dark;
+  --family-color-surface: #18181b;
+  --family-color-surface-raised: #27272a;
+  --family-color-text: #fafafa;
+  --family-color-text-muted: #d4d4d8;
+  --family-color-border: #a1a1aa;
+  --family-color-danger: #fca5a5;
+  --family-color-success: #6ee7b7;
+  --family-color-focus: #93c5fd;
+  --family-color-accent-foreground: #18181b;
+  --family-color-accent: var(--family-service-dark);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-family-theme]), [data-family-theme="system"] {
+    color-scheme: dark;
+  --family-color-surface: #18181b;
+  --family-color-surface-raised: #27272a;
+  --family-color-text: #fafafa;
+  --family-color-text-muted: #d4d4d8;
+  --family-color-border: #a1a1aa;
+  --family-color-danger: #fca5a5;
+  --family-color-success: #6ee7b7;
+  --family-color-focus: #93c5fd;
+  --family-color-accent-foreground: #18181b;
+    --family-color-accent: var(--family-service-dark);
+  }
+}
+:root {
+  --family-space-4: 4px;
+  --family-space-8: 8px;
+  --family-space-12: 12px;
+  --family-space-16: 16px;
+  --family-space-24: 24px;
+  --family-space-32: 32px;
+  --family-space-48: 48px;
+  --family-font-body: 400 1rem/1.5 system-ui, sans-serif;
+  --family-font-label: 600 0.875rem/1.4 system-ui, sans-serif;
+  --family-font-heading: 650 1.5rem/1.25 system-ui, sans-serif;
+  --family-radius-small: 6px;
+  --family-radius-medium: 10px;
+  --family-radius-large: 16px;
+}
