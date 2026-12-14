@@ -1,0 +1,20 @@
+{
+  "name": "@family/core-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x",
+    "npm": "10.9.2"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns --noFallthroughCasesInSwitch && node --check auth.test.mjs && node --check identity-store.test.mjs && node --check sdk-bridge.test.mjs && node --check supabase.test.mjs",
+    "typecheck": "tsc --noEmit --strict",
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test *.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
