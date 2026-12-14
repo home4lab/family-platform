@@ -12,6 +12,7 @@
     "verbatimModuleSyntax": true
   },
   "include": [
-    "react/components.tsx"
+    "react/**/*.ts",
+    "react/**/*.tsx"
   ]
 }

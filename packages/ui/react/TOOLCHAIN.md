@@ -1,15 +1,19 @@
-# React build validation proposal
+# React release candidate preparation
 
-This configuration is a candidate, not a released package. Node 24 and npm are required. From packages/ui, after dependency review and registry access, install exact development versions compatible with the Finance baseline:
+The current root package.json and package-lock.json intentionally remain the consistent, dependency-free CSS foundation. The separate react/package-candidate.json is a proposed private React 19 package manifest (0.2.0-rc.1), not the active package. The pins must be checked against the npm registry, compatibility and current advisories before approval. The new react/index.ts provides an explicit client boundary and ESM exports; Next.js consumer behavior is still unverified.
+
+In a clean isolated checkout of this candidate, using Node 24/npm with approved registry access, first review the proposed manifest. Then activate it and generate the lock with npm, not by copying another project's lock:
 
 ```sh
-npm install --save-dev --save-exact react@19.2.3 react-dom@19.2.3 typescript@5.9.3 @types/react@19.2.2 @types/react-dom@19.2.2
-npm ci
+cd packages/ui
+cp react/package-candidate.json package.json
+npm install --package-lock-only --ignore-scripts
+npm ci --ignore-scripts
 npm run lint
-node --test tests/tokens.test.mjs tests/component-source.test.mjs
-npm exec -- tsc -p tsconfig.react.json --noEmit
-npm exec -- tsc -p tsconfig.react.json
-node --test tests/react-render.test.mjs
+npm run typecheck
+npm run build
+npm test
+npm pack --dry-run
 ```
 
-Review dependency integrity and advisories before committing the generated lockfile. The versions above are proposed, not verified against the registry in this change. Do not publish generated dist or claim successful build until validated. A subsequent change must establish React peer dependency, package exports, build scripts, client boundaries for Next.js consumers and package version after successful install and tests. Browser keyboard and accessibility tests remain separate from server rendering. No network or storage behavior is introduced.
+Review lockfile resolved URLs, integrity and dependency advisories. Verify all public exports against the built ESM and declaration files; use a representative Next.js consumer with native keyboard/focus and both locales/themes. Run the browser CSS harness described in react/ACCEPTANCE.md as a separate preliminary check. Commit the manifest and generated lock together only after reviewing the actual results. Never commit node_modules or dist. Keep private: true until a separately approved distribution plan. Rollback is the prior CSS-only package; do not expose unverified React exports. No API/database changes or production wiring.
