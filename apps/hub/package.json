@@ -10,10 +10,10 @@
   "scripts": {
     "dev": "next dev",
     "start": "next start",
-    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns && node --check tests/consumer.test.mjs && node --check tests/bundle.test.mjs",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns && node --check tests/consumer.test.mjs && node --check tests/bundle.test.mjs && node --check tests/source-boundary.test.mjs",
     "typecheck": "tsc --noEmit --strict",
     "build": "next build",
-    "test": "node --experimental-transform-types --test tests/consumer.test.mjs",
+    "test": "node --experimental-transform-types --test tests/consumer.test.mjs tests/source-boundary.test.mjs",
     "test:bundle": "node --test tests/bundle.test.mjs"
   },
   "dependencies": {
