@@ -1,0 +1,30 @@
+{
+  "name": "@family/hub",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {
+    "node": "24.x",
+    "npm": "10.9.2"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "next dev",
+    "start": "next start",
+    "lint": "tsc --noEmit --noUnusedLocals --noUnusedParameters --noImplicitReturns && node --check tests/consumer.test.mjs && node --check tests/bundle.test.mjs",
+    "typecheck": "tsc --noEmit --strict",
+    "build": "next build",
+    "test": "node --experimental-transform-types --test tests/consumer.test.mjs",
+    "test:bundle": "node --test tests/bundle.test.mjs"
+  },
+  "dependencies": {
+    "next": "16.0.10",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.0.0",
+    "@types/react": "19.2.0",
+    "@types/react-dom": "19.2.0"
+  }
+}
