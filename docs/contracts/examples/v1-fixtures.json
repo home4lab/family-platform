@@ -1,0 +1,143 @@
+{
+  "version": "v1",
+  "families": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Synthetic A",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Synthetic B",
+      "createdAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "memberships": [
+    {
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "userId": "20000000-0000-4000-8000-000000000001",
+      "role": "owner",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "role": "member",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "familyId": "10000000-0000-4000-8000-000000000002",
+      "userId": "20000000-0000-4000-8000-000000000003",
+      "role": "owner",
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "familyId": "10000000-0000-4000-8000-000000000002",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "role": "member",
+      "status": "revoked",
+      "createdAt": "2026-01-01T00:00:00Z"
+    }
+  ],
+  "me": {
+    "data": {
+      "userId": "20000000-0000-4000-8000-000000000001",
+      "sessionId": "synthetic-session",
+      "expiresAt": "2026-01-01T01:00:00Z"
+    }
+  },
+  "error": {
+    "error": {
+      "code": "not_found",
+      "message": "Not found",
+      "requestId": "synthetic-request"
+    }
+  },
+  "cases": [
+    {
+      "id": "AUTH-01",
+      "kind": "identity",
+      "session": "valid",
+      "expected": 200
+    },
+    {
+      "id": "AUTH-02",
+      "kind": "identity",
+      "session": "expired",
+      "expected": 401
+    },
+    {
+      "id": "AUTH-03",
+      "kind": "identity",
+      "session": "revoked",
+      "expected": 401
+    },
+    {
+      "id": "AUTH-04",
+      "kind": "identity",
+      "session": "substituted",
+      "expected": 401
+    },
+    {
+      "id": "WS-01",
+      "kind": "membership",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "expected": 200
+    },
+    {
+      "id": "WS-02",
+      "kind": "membership",
+      "userId": "20000000-0000-4000-8000-000000000001",
+      "familyId": "10000000-0000-4000-8000-000000000002",
+      "expected": 404
+    },
+    {
+      "id": "WS-03",
+      "kind": "membership",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "familyId": "10000000-0000-4000-8000-000000000002",
+      "expected": 404
+    },
+    {
+      "id": "WS-04",
+      "kind": "manage",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "expected": 403
+    },
+    {
+      "id": "WS-05",
+      "kind": "personal",
+      "userId": "20000000-0000-4000-8000-000000000001",
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "resourceOwner": "20000000-0000-4000-8000-000000000002",
+      "expected": 403
+    },
+    {
+      "id": "WS-06",
+      "kind": "personal",
+      "userId": "20000000-0000-4000-8000-000000000002",
+      "familyId": "10000000-0000-4000-8000-000000000001",
+      "resourceOwner": "20000000-0000-4000-8000-000000000002",
+      "expected": 200
+    },
+    {
+      "id": "ENT-01",
+      "kind": "entitlement",
+      "premium": true,
+      "available": false,
+      "expected": 403
+    },
+    {
+      "id": "ENT-02",
+      "kind": "entitlement",
+      "premium": false,
+      "available": false,
+      "expected": 200
+    }
+  ]
+}
