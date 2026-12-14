@@ -26,7 +26,8 @@
     "app/**/*.tsx",
     "consumer.ts",
     "tests/**/*.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "tests/**/*.tsx"
   ],
   "exclude": [
     "node_modules"
